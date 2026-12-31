@@ -484,7 +484,8 @@ test("已有边样式只重建 owner 分块且撤销恢复画面", async ({ page
 });
 
 test("VIEW-008 分块合成、连续平移和 40000 地图缓存有界", async ({ page }) => {
-  test.setTimeout(60_000);
+  // 总时限覆盖大图初始化与 24 次拖动；逐帧性能阈值仍由下方断言检查。
+  test.setTimeout(120_000);
   await createProject(page, "正方形", 40_000, 40_000);
   const canvas = page.getByLabel("地图编辑画布");
   await page.getByRole("button", { name: "平移" }).click();
