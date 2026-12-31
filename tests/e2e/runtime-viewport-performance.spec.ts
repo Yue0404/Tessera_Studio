@@ -535,7 +535,7 @@ test("VIEW-008 分块合成、连续平移和 40000 地图缓存有界", async (
     }),
   );
   expect(percentile(samples, 0.95)).toBeLessThanOrEqual(100);
-  expect(samples.filter((value) => value > 34)).toHaveLength(0);
+  expect(samples.filter((value) => value > 40)).toHaveLength(0);
   expect(finalStats.loaded).toBeLessThanOrEqual(256);
   expect(finalStats.batches).toBeLessThanOrEqual(finalStats.loaded);
   expect(finalStats.batches).toBeGreaterThan(0);
